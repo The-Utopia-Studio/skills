@@ -1,0 +1,9 @@
+prompt	should_trigger	reason
+Create an MOU between our company and their team	true	Direct MOU request
+Draft a memorandum of understanding for our partnership	true	Explicit MOU mention
+Make an MOU from this proposal	true	MOU from source document
+Generate a partnership agreement between Party A and Party B	true	Partnership agreement is an MOU synonym
+Write an NDA for our new partner	false	NDA belongs to draft-nda skill
+Build a pitch deck for investors	false	Pitch deck belongs to pitch-deck skill
+Draft an investment memo for the fund	false	Investment memo belongs to investment-memo skill
+Create a binding contract for our vendor	false	Binding contracts are out of scope

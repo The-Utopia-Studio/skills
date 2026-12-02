@@ -1,0 +1,29 @@
+{
+  "skill_name": "proposal-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a partnership proposal between Utopia Studio and a cloud infrastructure provider based on our recent MOU.",
+      "expected_output": "Should follow all four phases: extract from the MOU, ask clarifying questions (proposal type, tone, audience, financial terms), present a structure preview with suggested additions, then generate the full proposal. Should use indicative language for uncommitted terms and include actionable next steps.",
+      "assertions": [
+        "Extracts party and commercial information from the source MOU",
+        "Asks clarifying questions grouped logically in one message",
+        "Presents a numbered structure outline before generating",
+        "Generates a proposal with all confirmed sections and next steps"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write a JV proposal from these meeting notes and term sheet.",
+      "expected_output": "Should detect JV proposal type, use the JV structure template (rationale, scope, governance, capital contributions, revenue distribution, IP, term, next steps). Should extract terms from the uploaded documents and flag gaps. Should suggest additions like dispute resolution, force majeure, and anti-corruption compliance.",
+      "assertions": [
+        "Detects and applies the Joint Venture proposal structure",
+        "Extracts commercial terms from source documents",
+        "Suggests relevant additional clauses with explanations",
+        "Uses placeholder language for missing details rather than inventing them"
+      ],
+      "files": []
+    }
+  ]
+}

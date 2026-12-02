@@ -1,0 +1,10 @@
+prompt	should_trigger	reason
+Build a partnership proposal for our cloud deal	true	Direct proposal request
+Draft a proposal from this MOU	true	Proposal from source document
+Write a JV proposal between us and their team	true	Joint venture proposal
+Turn this into a proposal	true	Generic proposal trigger
+Create a licensing proposal for our API	true	Licensing proposal type
+Build a pitch deck for investors	false	Pitch deck belongs to pitch-deck skill
+Write an investment memo	false	Investment memo belongs to investment-memo skill
+Draft an MOU for our partnership	false	MOU belongs to mou skill
+Create a growth strategy	false	Growth strategy belongs to growth-strategy skill

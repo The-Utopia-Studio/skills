@@ -1,0 +1,29 @@
+{
+  "skill_name": "lp-one-pager",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build an LP one pager for Dextrum, Series A stage, portfolio highlight format.",
+      "expected_output": "Should ask for the growth stage (or confirm Series A), resolve the company's brand kit, confirm the content map against uploaded documents, then build Option A (Portfolio Highlight) in landscape 16:9. Every figure should carry a provenance chip (BOUND, REPORTED, or ILLUSTRATIVE). Should render to PDF and PNG via the build and render scripts.",
+      "assertions": [
+        "Confirms or asks for the growth stage before building",
+        "Resolves the design system from a brand kit",
+        "Applies provenance chips to all figures",
+        "Renders to print-ready PDF and PNG"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I need an investor one pager for a pre-seed company with a live round. Full record, portrait format.",
+      "expected_output": "Should select Option B (Investment Case) in portrait orientation at 1080x1527. Should apply stage matrix rules for pre-seed: no multiple or IRR (company has not had a mark). Should confirm the content map, ask for the brand kit, and use provenance chips throughout.",
+      "assertions": [
+        "Selects Option B Investment Case for a live round",
+        "Uses portrait orientation for the full record",
+        "Omits multiple and IRR for pre-seed per stage matrix rules",
+        "Confirms the content map before writing"
+      ],
+      "files": []
+    }
+  ]
+}

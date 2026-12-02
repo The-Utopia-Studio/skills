@@ -1,0 +1,29 @@
+{
+  "skill_name": "mou",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create an MOU between TechCorp Ltd and DataFlow Inc for a joint cloud infrastructure project in Qatar.",
+      "expected_output": "Should collect both parties' legal details, registration, addresses, signatories. Should produce a full MOU with cover page, preamble, recitals, 15 numbered articles (purpose, project, roles, confidentiality, non-binding, IP, term, governing law, etc.), and signature block. Should output Artifact HTML, DOCX, and PDF.",
+      "assertions": [
+        "Collects or asks for all required party fields",
+        "Generates numbered articles covering confidentiality, IP, term, governing law",
+        "Includes a signature block for both parties",
+        "Produces DOCX and PDF via the generation scripts"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I have a pitch deck from our meeting with Meeza. Turn it into an MOU.",
+      "expected_output": "Should read the uploaded document first, extract party names, project scope, and any terms. Should present extracted fields for confirmation. Should ask only for gaps (registration details, governing law, dispute resolution, signatories). Should not fabricate any details not found in the source.",
+      "assertions": [
+        "Reads and extracts from the source document before asking questions",
+        "Presents extracted information for user confirmation",
+        "Asks only for genuinely missing required fields",
+        "Does not invent legal details or financial figures"
+      ],
+      "files": []
+    }
+  ]
+}

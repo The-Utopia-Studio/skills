@@ -1,0 +1,10 @@
+prompt	should_trigger	reason
+Build an LP one pager for our portfolio company	true	Direct LP one pager request
+Create a portfolio highlight page for fund update	true	Portfolio highlight synonym
+Make an investor one pager for Dextrum	true	Investor one pager trigger
+I need a one-page investment case for the IC	true	Investment case for investment committee
+Build a fund-update company page	true	Fund-update company page synonym
+Create a one pager for our startup to send to partners	false	Founder-facing one pager belongs to one-pager skill
+Build a pitch deck for investors	false	Pitch deck belongs to pitch-deck skill
+Write a growth strategy memo	false	Growth strategy belongs to growth-strategy skill
+Draft an investment memo	false	Investment memo belongs to investment-memo skill
