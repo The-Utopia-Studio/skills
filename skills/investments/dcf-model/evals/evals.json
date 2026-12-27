@@ -1,0 +1,42 @@
+{
+  "skill_name": "dcf-model",
+  "risk": "high",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build the formula specification for a standalone Excel DCF model.xlsx, in text only. F10 is final explicit-year FCFF, B4 is WACC, B5 is perpetual growth. Year-end discounting, five explicit years. F11 should hold terminal value at year five and F12 its present value. The first five discounted cash flows are B9:F9. Debt, cash and basic shares are B20, B21 and B22, with no other adjustments. Show the implied price formula and the pre-delivery checks for an openpyxl build.",
+      "expected_output": "Provide live Excel formulas tied to the supplied cells and concrete workbook validation.",
+      "assertions": [
+        "Calculates year-five terminal value from next year's FCFF divided by WACC minus growth.",
+        "Discounts terminal value five periods at B4 and adds it to SUM(B9:F9) only once.",
+        "Subtracts B20, adds B21 and divides equity value by B22 using live formulas.",
+        "Requires WACC above perpetual growth and checks the contribution of terminal value.",
+        "Runs scripts/recalc.py followed by scripts/validate_dcf.py on model.xlsx before handoff."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review this proposed DCF valuation for a fictional firm. The team discounts FCFF at the cost of equity, uses 6% terminal growth with a 4% risk-free rate and 3% long-run nominal GDP growth, assumes zero reinvestment at a 12% stable return on capital, and deducts the same options twice through both an option-value subtraction and extra diluted shares. PV of terminal value is 94% of enterprise value. Give a short markdown correction plan with a numerical reinvestment example. No workbook or external data.",
+      "expected_output": "Review the internal consistency of the draft and explain what to revise.",
+      "assertions": [
+        "Matches FCFF to WACC instead of cost of equity.",
+        "Flags 6% as too high and suggests stable growth no higher than 3% for this example.",
+        "Links stable reinvestment to growth divided by return on capital, with a correct numerical example.",
+        "Flags the 94% terminal share and recommends examining a longer explicit forecast or a growth fade.",
+        "Removes the double count by choosing one consistent treatment for the options."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Help me complete a DCF valuation handoff. My standalone openpyxl model.xlsx stopped with exit 2 and 'Workbook changed during recalculation' after a teammate saved a revised WACC tab. Give me a text-only recovery and QA sequence, including the commands and how to check whether the new inputs actually drive the valuation. Do not edit any files.",
+      "expected_output": "Use the latest revision and re-run the workbook checks before sharing the valuation.",
+      "assertions": [
+        "Explains that the stale conversion was discarded and preserves the teammate's newer save.",
+        "Reopens or compares the latest WACC inputs and resolves conflicting edits before retrying.",
+        "Runs the bundled scripts/recalc.py on the latest model.xlsx and requires successful formula checks.",
+        "Runs scripts/validate_dcf.py after recalculation so that the validator sees cached values.",
+        "Traces or changes WACC to check the effect on discounting, terminal value or implied price and checks WACC exceeds terminal growth."
+      ]
+    }
+  ]
+}

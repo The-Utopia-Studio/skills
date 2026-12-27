@@ -5,7 +5,7 @@ Usage: python recalc.py model.xlsx [timeout_seconds]
 
 LibreOffice computes every formula while converting a copy; the copy (now
 holding cached values, so validators and viewers see numbers) replaces the
-original, and is scanned for Excel error values. Formulas are kept.
+original only if it has not changed during recalculation. Formulas are kept.
 Exit code 0 = success, 1 = errors found, 2 = could not run.
 """
 import json
@@ -51,6 +51,12 @@ def errors_in(path):
     return found
 
 
+def workbook_version(path):
+    # Editors may save in place or replace the file with a new one.
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -64,7 +70,9 @@ def main():
     if not soffice:
         print(json.dumps({"status": "error", "message": "LibreOffice not installed (brew install --cask libreoffice / apt install libreoffice-calc)"}))
         return 2
-    with tempfile.TemporaryDirectory() as tmp:
+    # Keep the output on the same filesystem for an atomic replacement.
+    with tempfile.TemporaryDirectory(dir=src.parent) as tmp:
+        original = workbook_version(src)
         cmd = [soffice, "--headless", "--calc", "--convert-to", "xlsx", "--outdir", tmp, str(src)]
         try:
             subprocess.run(cmd, check=True, capture_output=True, timeout=timeout)
@@ -74,7 +82,15 @@ def main():
         out = Path(tmp) / (src.stem + ".xlsx")
         found = errors_in(out)
         total = scan(out)
-        shutil.copyfile(out, src)
+        try:
+            shutil.copymode(src, out)
+            if workbook_version(src) != original:
+                print(json.dumps({"status": "error", "message": "Workbook changed during recalculation. Kept the newer file; retry on the latest version."}))
+                return 2
+            out.replace(src)
+        except OSError as exc:
+            print(json.dumps({"status": "error", "message": f"Could not replace workbook: {exc}"}))
+            return 2
     total_errors = sum(len(v) for v in found.values())
     result = {"status": "errors_found" if total_errors else "success",
               "total_errors": total_errors, "total_formulas": total}

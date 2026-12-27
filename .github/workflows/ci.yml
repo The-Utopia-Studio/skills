@@ -33,6 +33,7 @@ jobs:
 
       - name: Test the skill quality gate
         run: |
+          python3 scripts/test_recalc.py
           python3 scripts/skill_gate.py --self-test
           python3 -m unittest discover -s scripts -p "test_skill_evidence.py"
 
