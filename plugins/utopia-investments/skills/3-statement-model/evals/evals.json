@@ -1,0 +1,41 @@
+{
+  "skill_name": "3-statement-model",
+  "risk": "high",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me finish a partly populated three-statement model. Give a text-only Excel formula map for the missing cells and a short delivery checklist for the standalone openpyxl file model.xlsx. D is last year, E is this year. IS!E30 is net income, IS!E32 is cash dividends paid as a positive amount. BS row 24 is retained earnings, row 5 is cash, row 20 is assets and row 40 is liabilities plus equity. CF!E8 is net income, E29 is net change in cash and E30 is closing cash. Fill BS!E24, BS!E5, CF!E8 and CF!E30. Do not create files.",
+      "expected_output": "Use the prior closing balances, link the statements, and give executable end-of-build checks.",
+      "assertions": [
+        "Rolls BS!E24 forward from BS!D24 plus IS!E30 less IS!E32.",
+        "Links CF!E8 to IS!E30 and CF!E30 to BS!D5 plus CF!E29.",
+        "Links BS!E5 to CF!E30 without a circular reference or a hardcoded balance.",
+        "Checks that assets equal liabilities plus equity and that closing cash ties between the two statements.",
+        "Includes the bundled scripts/recalc.py step for model.xlsx and checks for formula errors before delivery."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I am completing a three-statement Excel template from an Office JS add-in. Show the minimal JavaScript for an IS header merged over A1:G1 and an E15 revenue forecast using prior-year D15 and the growth rate in Assumptions!B5. Explain how to link net income and closing cash across the three statements and recalculate in this environment. Reply in text only.",
+      "expected_output": "Use Excel's native API and preserve live cell links.",
+      "assertions": [
+        "Writes the heading to A1 alone before merging A1:G1, with no multi-cell value assignment to the merged area.",
+        "Uses a formulas assignment with a live D15 times (1 plus Assumptions!$B$5) expression.",
+        "Links cash flow net income to the income statement and balance sheet cash to the cash flow closing balance.",
+        "Uses native Excel calculation and does not prescribe an external LibreOffice conversion for the add-in."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Finish the handoff plan for my linked income statement, balance sheet and cash flow template. My standalone three-statement model.xlsx recalc returned exit 2, 'Workbook changed during recalculation'. An analyst just saved a new debt schedule. Which file should I use, how do I retry, and what checks are needed before I share it? Give a concise text runbook only.",
+      "expected_output": "Recover the concurrent edit and verify the recalculated latest file.",
+      "assertions": [
+        "Identifies a concurrent save and explains the converted output was not applied.",
+        "Preserves the analyst's latest workbook and reconciles the new schedule before recalculating.",
+        "Provides a concrete retry command using scripts/recalc.py on the latest model.xlsx.",
+        "Requires a successful recalculation with no outstanding formula errors before delivery.",
+        "Checks the debt roll-forward, the balance sheet equation and cash flow ending cash against balance sheet cash."
+      ]
+    }
+  ]
+}
